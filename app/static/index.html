@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IA local con llama.cpp · Suite v3</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel hero-panel">
+        <h1>Suite local de IA · v4</h1>
+        <p>Chat simple, RAG y agente SQL en una sola interfaz, usando llama.cpp como backend local.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Configuración</h2>
+        <label for="mode-select">Modo</label>
+        <select id="mode-select"></select>
+        <p id="mode-description" class="muted"></p>
+
+        <label for="model-select">Modelo</label>
+        <select id="model-select"></select>
+        <p class="muted">Puedes cambiar de modelo sin reiniciar la aplicación.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Base de conocimiento</h2>
+          <button type="button" id="reload-kb" class="secondary small">Recargar</button>
+        </div>
+        <p class="muted">Separa documentos con una línea en blanco.</p>
+        <textarea id="kb-editor" rows="10" placeholder="Escribe aquí el conocimiento del modo RAG..."></textarea>
+        <div class="actions wrap">
+          <button type="button" id="save-kb">Guardar base</button>
+        </div>
+        <form id="upload-docs-form" class="upload-form">
+          <label for="docs-files">Subir TXT / MD / PDF / DOCX / CSV</label>
+          <input id="docs-files" name="files" type="file" multiple accept=".txt,.md,.pdf,.docx,.csv">
+          <select id="docs-upload-mode" name="mode">
+            <option value="append">Añadir al contenido actual</option>
+            <option value="replace">Reemplazar base actual</option>
+          </select>
+          <button type="submit" class="secondary">Subir documentos</button>
+        </form>
+        <div id="kb-status" class="status"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Dataset CSV</h2>
+          <button type="button" id="reload-dataset" class="secondary small">Recargar</button>
+        </div>
+        <p class="muted">El modo Agente SQL usa el CSV cargado aquí.</p>
+        <form id="upload-csv-form" class="upload-form">
+          <label for="csv-file">Subir CSV</label>
+          <input id="csv-file" name="file" type="file" accept=".csv">
+          <button type="submit" class="secondary">Reemplazar CSV</button>
+        </form>
+        <div id="dataset-meta" class="status"></div>
+        <div class="table-wrap">
+          <table id="dataset-preview"></table>
+        </div>
+      </section>
+    </aside>
+
+    <section class="main-panel">
+      <section id="messages" class="messages"></section>
+      <form id="chat-form" class="composer">
+        <textarea id="message-input" rows="4" placeholder="Escribe tu pregunta..."></textarea>
+        <div class="actions">
+          <button type="submit">Enviar</button>
+          <button type="button" id="clear-chat" class="secondary">Limpiar conversación</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

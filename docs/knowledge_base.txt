@@ -1,0 +1,5 @@
+Lostsys desarrolla aplicaciones corporativas, CRMs, ERPs y portales internos.
+
+Lostsys ofrece formación técnica en IA, Data, desarrollo y DevOps.
+
+Lostsys ayuda a implantar procesos de CI/CD y automatización con enfoque DevOps.

@@ -1,0 +1,36 @@
+services:
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: llama-server
+    ports:
+      - "${LLM_PORT:-8080}:8080"
+    volumes:
+      - ./models:/models
+    command: >
+      -m /models/${MODEL_FILE}
+      -c ${LLAMA_CTX_SIZE:-2048}
+      --host 0.0.0.0
+      --port 8080
+    restart: unless-stopped
+
+  ai-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: ai-app
+    depends_on:
+      - llama-server
+    environment:
+      APP_MODE: ${APP_MODE:-rag}
+      MODEL_FILE: ${MODEL_FILE}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://llama-server:8080/v1}
+      TEMPERATURE: ${TEMPERATURE:-0.6}
+      TOP_P: ${TOP_P:-0.9}
+      MAX_TOKENS: ${MAX_TOKENS:-512}
+      RAG_TOP_K: ${RAG_TOP_K:-2}
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ./docs:/app/docs
+      - ./data:/app/data
+    restart: unless-stopped
